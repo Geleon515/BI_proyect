@@ -1,0 +1,19 @@
+# Visual Studio workspace and build output
+.vs/
+[Bb]in/
+[Oo]bj/
+*.user
+*.suo
+*.bim_*.settings
+
+# Power BI Desktop local files
+**/.pbi/localSettings.json
+**/.pbi/cache.abf
+
+# Generated datasets and local copies
+/smartfit_bi/datos/*.csv
+/smartfit_bi/datos/log_errores_sembrados.txt
+/smartfit_bi/bi/
+/PowerBI_Data_Storyline/SmartFit_Integrado.pbix
+/SmartFit_Socios_Activos_Demo.xlsx
+/SSAS_Excel/SmartFit_Socios_Activos.xlsx

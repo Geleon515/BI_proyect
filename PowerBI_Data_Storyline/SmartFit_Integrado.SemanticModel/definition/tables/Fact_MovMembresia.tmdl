@@ -1,0 +1,154 @@
+table Fact_MovMembresia
+	lineageTag: fc083c0d-9bf1-4758-a765-c553f48972fa
+
+	measure Altas = CALCULATE(SUM(Fact_MovMembresia[cantidad_mov]), Dim_TipoMovimiento[codigo_mov] = "ALTA")
+		formatString: #,0
+		lineageTag: 4915c282-fb1f-4b71-892c-470c6031ac8a
+
+	measure Bajas = CALCULATE(SUM(Fact_MovMembresia[cantidad_mov]), Dim_TipoMovimiento[categoria_mov] = "Pérdida")
+		formatString: #,0
+		lineageTag: 8baf85aa-0846-4264-b2af-be8bab613d7a
+
+	measure 'Crecimiento Neto' = SUM(Fact_MovMembresia[variacion_socios])
+		formatString: #,0
+		lineageTag: 6aaf3ab6-204f-4abf-aeb3-2d9f216ec705
+
+	measure 'Tasa de Bajas por Socio' = DIVIDE([Bajas], [Socios que Asistieron])
+		formatString: 0.0%
+		lineageTag: 8a9ead22-d932-4f7e-9a4e-6c1fdda90e96
+
+	measure 'Bajas por Morosidad' = CALCULATE(SUM(Fact_MovMembresia[cantidad_mov]), Dim_TipoMovimiento[codigo_mov] = "BAJA_MOROSIDAD")
+		formatString: #,0
+		lineageTag: 185e07a7-bdbc-42a4-9c43-9d955b4b33b7
+
+	column sk_tiempo
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: bcae7631-66e6-4f8e-8b88-cce8fd703668
+		summarizeBy: none
+		sourceColumn: sk_tiempo
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column sk_socio
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 4d1e031c-f2e4-4019-aa18-7b72930a1793
+		summarizeBy: none
+		sourceColumn: sk_socio
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column sk_sede
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: fe4678f8-92fc-4901-9bff-ff38117366ae
+		summarizeBy: none
+		sourceColumn: sk_sede
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column sk_plan
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 33bce6d5-f83a-4b8e-ad32-77281f79af4f
+		summarizeBy: none
+		sourceColumn: sk_plan
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column sk_tipo_mov
+		dataType: int64
+		formatString: 0
+		lineageTag: 3cd67729-ddde-43a4-8c11-6ed99d59dee4
+		summarizeBy: none
+		sourceColumn: sk_tipo_mov
+
+		annotation SummarizationSetBy = Automatic
+
+	column sk_canal
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 3047cf16-dd13-4519-90b9-08e89504c9fc
+		summarizeBy: none
+		sourceColumn: sk_canal
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column sk_promocion
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 4abd7af8-e46c-447d-aefa-385f6d1c7551
+		summarizeBy: none
+		sourceColumn: sk_promocion
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column id_membresia
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: bdd1edd4-d92f-4708-88d8-886a8331494c
+		summarizeBy: sum
+		sourceColumn: id_membresia
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column cantidad_mov
+		dataType: int64
+		formatString: 0
+		lineageTag: 03361b07-5c46-4950-9766-e33f350befc8
+		summarizeBy: sum
+		sourceColumn: cantidad_mov
+
+		annotation SummarizationSetBy = Automatic
+
+	column variacion_socios
+		dataType: int64
+		formatString: 0
+		lineageTag: 00e5419e-049a-42e9-9c33-295415e01f23
+		summarizeBy: sum
+		sourceColumn: variacion_socios
+
+		annotation SummarizationSetBy = Automatic
+
+	column dias_permanencia
+		dataType: int64
+		formatString: 0
+		lineageTag: 5387fd58-76c2-457d-ae73-8b44d6213eac
+		summarizeBy: sum
+		sourceColumn: dias_permanencia
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Fact_MovMembresia = m
+		mode: import
+		source =
+				let
+				    Origen = Sql.Database("localhost", "DM_SmartFit"),
+				    dbo_Fact_MovMembresia = Origen{[Schema="dbo",Item="Fact_MovMembresia"]}[Data]
+				in
+				    dbo_Fact_MovMembresia
+
+	annotation PBI_ResultType = Table
+

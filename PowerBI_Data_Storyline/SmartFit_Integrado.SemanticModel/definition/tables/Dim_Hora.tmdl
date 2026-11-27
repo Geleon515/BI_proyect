@@ -1,0 +1,77 @@
+table Dim_Hora
+	lineageTag: c17f6ea0-4258-445f-85f2-addfada897bd
+
+	column sk_hora
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 976dffdf-cdcc-4c10-b82a-f82668032cc0
+		summarizeBy: none
+		sourceColumn: sk_hora
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column hora_texto
+		dataType: string
+		lineageTag: 1acbf836-248d-4191-9572-0b46e4abf259
+		summarizeBy: none
+		sourceColumn: hora_texto
+
+		annotation SummarizationSetBy = Automatic
+
+	column franja_horaria
+		dataType: string
+		lineageTag: 4013cafe-79fe-4199-9bcc-2c5c095b3547
+		summarizeBy: none
+		sourceColumn: franja_horaria
+		sortByColumn: orden_franja
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column orden_franja
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 89f4aae4-a508-43ae-a322-b3d2c07587ac
+		summarizeBy: none
+		sourceColumn: orden_franja
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column es_hora_pico
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 08c0faa8-d0af-4fb3-832f-d40f99173422
+		summarizeBy: none
+		sourceColumn: es_hora_pico
+
+		annotation SummarizationSetBy = Automatic
+
+	hierarchy Horario
+		lineageTag: c94f7e0a-99f8-40c8-9ce9-dbf5e3f3b6fe
+
+		level franja_horaria
+			lineageTag: f540c598-ec4c-47da-8e26-741809f8a735
+			column: franja_horaria
+
+		level hora_texto
+			lineageTag: d2f201fd-91e2-49df-8718-2d03b1c99c9f
+			column: hora_texto
+
+	partition Dim_Hora = m
+		mode: import
+		source =
+				let
+				    Origen = Sql.Database("localhost", "DM_SmartFit"),
+				    dbo_Dim_Hora = Origen{[Schema="dbo",Item="Dim_Hora"]}[Data]
+				in
+				    dbo_Dim_Hora
+
+	annotation PBI_ResultType = Table
+

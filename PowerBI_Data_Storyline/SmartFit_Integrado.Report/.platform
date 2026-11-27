@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "SmartFit_Integrado"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "234994e5-3b1a-416b-afb3-995418104dcd"
+  }
+}

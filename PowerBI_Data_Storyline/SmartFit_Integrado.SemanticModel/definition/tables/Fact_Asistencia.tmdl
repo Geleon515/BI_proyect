@@ -1,0 +1,137 @@
+table Fact_Asistencia
+	lineageTag: 0a8292cc-2f17-4254-af96-59f83dce41e3
+
+	measure Visitas = SUM(Fact_Asistencia[cantidad_visitas])
+		formatString: #,0
+		lineageTag: 98d04890-a8cb-4db4-8b6c-a8b7306cbc07
+
+	measure 'Permanencia Promedio' = AVERAGE(Fact_Asistencia[minutos_permanencia])
+		formatString: 0" min"
+		lineageTag: 33773afd-84ab-48ed-9ce6-cc69d38b45f4
+
+	measure 'Socios que Asistieron' = CALCULATE(DISTINCTCOUNT(Dim_Socio[id_socio]), Fact_Asistencia)
+		formatString: #,0
+		lineageTag: 1c02d18d-0e44-4b03-9cdd-293fa67a127d
+
+	measure '% Visitas Otra Sede' = DIVIDE(CALCULATE([Visitas], Fact_Asistencia[es_otra_sede] = TRUE()), [Visitas])
+		formatString: 0.0%
+		lineageTag: 120a47da-4369-4f54-84ff-6a007c4e682f
+
+	measure 'Visitas Promedio por Día' = DIVIDE([Visitas], DISTINCTCOUNT(Fact_Asistencia[sk_tiempo]))
+		formatString: #,0
+		lineageTag: 5d326556-c1d2-48af-8f1f-454a69df76be
+
+	measure 'Visitas por Socio' = DIVIDE([Visitas], [Socios que Asistieron])
+		formatString: #,0.0
+		lineageTag: 9dc4387f-0bae-4267-9fd6-4650d94dbc56
+
+	column sk_tiempo
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 015b5724-9de7-4355-9b24-7e5e76e06bd4
+		summarizeBy: none
+		sourceColumn: sk_tiempo
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column sk_hora
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 0d6c40a4-924d-4c8d-abad-6587036b7fc5
+		summarizeBy: none
+		sourceColumn: sk_hora
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column sk_socio
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 56d9b339-15df-464c-8e44-32795cd55bd7
+		summarizeBy: none
+		sourceColumn: sk_socio
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column sk_sede
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 1680d3c5-b91d-4edc-8c08-23e22c6b50cc
+		summarizeBy: none
+		sourceColumn: sk_sede
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column sk_plan
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 935b8dd1-3743-4588-9df8-30c2c65754ec
+		summarizeBy: none
+		sourceColumn: sk_plan
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column id_asistencia
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: dc342d78-6039-432a-8cf6-dfdffdd20c14
+		summarizeBy: sum
+		sourceColumn: id_asistencia
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column cantidad_visitas
+		dataType: int64
+		formatString: 0
+		lineageTag: 3648d1c5-318d-4b40-92a7-894c92cf254a
+		summarizeBy: sum
+		sourceColumn: cantidad_visitas
+
+		annotation SummarizationSetBy = Automatic
+
+	column minutos_permanencia
+		dataType: int64
+		formatString: 0
+		lineageTag: d3b1ea8a-a610-4ff6-a1f5-aa9817ddd51a
+		summarizeBy: sum
+		sourceColumn: minutos_permanencia
+
+		annotation SummarizationSetBy = Automatic
+
+	column es_otra_sede
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: d5972260-dec2-4a3c-ae1b-4f6ce304208f
+		summarizeBy: none
+		sourceColumn: es_otra_sede
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Fact_Asistencia = m
+		mode: import
+		source =
+				let
+				    Origen = Sql.Database("localhost", "DM_SmartFit"),
+				    dbo_Fact_Asistencia = Origen{[Schema="dbo",Item="Fact_Asistencia"]}[Data]
+				in
+				    dbo_Fact_Asistencia
+
+	annotation PBI_ResultType = Table
+

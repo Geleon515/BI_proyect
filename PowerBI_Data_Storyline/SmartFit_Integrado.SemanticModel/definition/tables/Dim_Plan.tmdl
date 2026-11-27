@@ -1,0 +1,86 @@
+table Dim_Plan
+	lineageTag: 0ee75e75-236d-4e3e-9719-2a36930e68b3
+
+	column sk_plan
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 258a79f6-a4c5-4e4c-a0ce-1a5eab880799
+		summarizeBy: none
+		sourceColumn: sk_plan
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column id_plan
+		dataType: int64
+		formatString: 0
+		lineageTag: b50fe71d-c219-4ca6-a33f-c56bbb0deddf
+		summarizeBy: sum
+		sourceColumn: id_plan
+
+		annotation SummarizationSetBy = Automatic
+
+	column codigo_plan
+		dataType: string
+		lineageTag: e4685641-e4d1-4656-a438-2beaf2c9b1fa
+		summarizeBy: none
+		sourceColumn: codigo_plan
+
+		annotation SummarizationSetBy = Automatic
+
+	column nombre_plan
+		dataType: string
+		lineageTag: 7ecdde7f-bac3-449a-8152-55cd93142300
+		summarizeBy: none
+		sourceColumn: nombre_plan
+
+		annotation SummarizationSetBy = Automatic
+
+	column acceso_multisede
+		dataType: string
+		lineageTag: 48ac743b-bd37-4662-b4f2-81947430b661
+		summarizeBy: none
+		sourceColumn: acceso_multisede
+
+		annotation SummarizationSetBy = Automatic
+
+	column clases_grupales
+		dataType: string
+		lineageTag: 02339ae0-5017-4c80-865e-b20231738295
+		summarizeBy: none
+		sourceColumn: clases_grupales
+
+		annotation SummarizationSetBy = Automatic
+
+	column invitados_mes
+		dataType: int64
+		formatString: 0
+		lineageTag: d24b7f38-e2ef-4c57-9ab7-7e931b8e256a
+		summarizeBy: sum
+		sourceColumn: invitados_mes
+
+		annotation SummarizationSetBy = Automatic
+
+	column precio_actual
+		dataType: double
+		lineageTag: 90c4c59c-e6fb-4582-8ef8-975d7a7a37e1
+		summarizeBy: sum
+		sourceColumn: precio_actual
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition Dim_Plan = m
+		mode: import
+		source =
+				let
+				    Origen = Sql.Database("localhost", "DM_SmartFit"),
+				    dbo_Dim_Plan = Origen{[Schema="dbo",Item="Dim_Plan"]}[Data]
+				in
+				    dbo_Dim_Plan
+
+	annotation PBI_ResultType = Table
+

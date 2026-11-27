@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="2.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <DataSources>
+    <ProjectItem>
+      <Name>DM_SmartFit.rds</Name>
+      <FullPath>DM_SmartFit.rds</FullPath>
+    </ProjectItem>
+  </DataSources>
+  <Reports>
+    <ProjectItem>
+      <Name>RechazosCobro.rdl</Name>
+      <FullPath>RechazosCobro.rdl</FullPath>
+    </ProjectItem>
+  </Reports>
+  <Configurations>
+    <Configuration>
+      <Name>Debug</Name>
+      <Platform>Default</Platform>
+      <Options>
+        <OutputPath>bin\Debug</OutputPath>
+        <OverwriteDatasets>False</OverwriteDatasets>
+        <OverwriteDataSources>False</OverwriteDataSources>
+        <TargetServerVersion>SSRS2016</TargetServerVersion>
+        <TargetServerURL>http://localhost/reportserver</TargetServerURL>
+        <TargetFolder>Reportes_SmartFit</TargetFolder>
+        <TargetReportFolder>Reportes_SmartFit</TargetReportFolder>
+        <TargetDataSourceFolder>Data Sources</TargetDataSourceFolder>
+      </Options>
+    </Configuration>
+  </Configurations>
+</Project>

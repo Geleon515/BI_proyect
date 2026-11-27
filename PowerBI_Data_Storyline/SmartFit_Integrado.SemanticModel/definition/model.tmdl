@@ -1,0 +1,37 @@
+model Model
+	culture: es-ES
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: es-PE
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_QueryOrder = ["Dim_ConceptoPago","Dim_Canal","Dim_Hora","Dim_MetodoPago","Dim_Plan","Dim_Promocion","Dim_Sede","Dim_Socio","Dim_Tiempo","Dim_TipoMovimiento","Fact_Asistencia","Fact_MovMembresia","Fact_Pagos","Fact_SnapshotSocios"]
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table Dim_ConceptoPago
+ref table Dim_Canal
+ref table Dim_Hora
+ref table Dim_MetodoPago
+ref table Dim_Plan
+ref table Dim_Promocion
+ref table Dim_Sede
+ref table DateTableTemplate_7ba8f467-34ca-4ab3-aece-9d448d2c4525
+ref table LocalDateTable_c4ba386a-f3b4-4b94-82aa-c4c64c86d70b
+ref table Dim_Socio
+ref table LocalDateTable_b6311412-3fb7-4bb3-94cc-a966e0485969
+ref table LocalDateTable_08cc1727-a40e-4464-a0ea-6467d5866a31
+ref table LocalDateTable_55aa938f-eeb0-4ebe-b7a9-63560f5d95d3
+ref table LocalDateTable_b3de65a0-4b36-4c34-affe-a07479374541
+ref table Dim_Tiempo
+ref table Dim_TipoMovimiento
+ref table Fact_Asistencia
+ref table Fact_MovMembresia
+ref table Fact_Pagos
+ref table Fact_SnapshotSocios
+
+ref cultureInfo es-ES
+

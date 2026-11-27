@@ -1,0 +1,83 @@
+table Fact_SnapshotSocios
+	lineageTag: b08409f9-a999-45f9-a8a3-223c08aa0a0a
+
+	measure 'Socios Activos' = CALCULATE(SUM(Fact_SnapshotSocios[socios_activos]), LASTNONBLANK(Dim_Tiempo[fecha], CALCULATE(SUM(Fact_SnapshotSocios[socios_activos]))))
+		formatString: #,0
+		lineageTag: fa51f6c5-dadf-41d6-b656-8465547d0edd
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure 'Socios Activos Inicio' = CALCULATE(SUM(Fact_SnapshotSocios[socios_activos]), FIRSTNONBLANK(Dim_Tiempo[fecha], CALCULATE(SUM(Fact_SnapshotSocios[socios_activos]))))
+		formatString: #,0
+		lineageTag: b665f150-cdfa-4e89-b1bc-ab516da57ad5
+
+	measure 'Churn %' = DIVIDE([Bajas], [Socios Activos Inicio])
+		formatString: 0.00\ %;-0.00\ %;0.00\ %
+		lineageTag: bff13af1-efd6-46e8-abc4-375047edc489
+
+	measure ARPU = DIVIDE([Ingresos], [Socios Activos])
+		formatString: "S/"\ #,0.00;-"S/"\ #,0.00;"S/"\ #,0.00
+		lineageTag: 475105e9-41ce-41a7-aaa3-16b3ced9d072
+
+		annotation PBI_FormatHint = {"currencyCulture":"es-PE"}
+
+	measure '% Socios Black' = DIVIDE(CALCULATE([Socios Activos], Dim_Plan[codigo_plan] = "BLACK"), [Socios Activos])
+		formatString: 0.00\ %;-0.00\ %;0.00\ %
+		lineageTag: 2c41b731-e03d-41f2-b26b-23153019899f
+
+	column sk_tiempo
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 6c15300c-6bcc-4e5b-8b79-f1d8a67c59df
+		summarizeBy: none
+		sourceColumn: sk_tiempo
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column sk_sede
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: bd5c2cb7-18ef-44c8-a6ea-812af54754e3
+		summarizeBy: none
+		sourceColumn: sk_sede
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column sk_plan
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 57c83db3-f5d5-479b-929d-2921d3fa5a8f
+		summarizeBy: none
+		sourceColumn: sk_plan
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column socios_activos
+		dataType: int64
+		formatString: 0
+		lineageTag: 8d4a009f-2696-4978-9e87-ac103be1273b
+		summarizeBy: sum
+		sourceColumn: socios_activos
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Fact_SnapshotSocios = m
+		mode: import
+		source =
+				let
+				    Origen = Sql.Database("localhost", "DM_SmartFit"),
+				    dbo_Fact_SnapshotSocios = Origen{[Schema="dbo",Item="Fact_SnapshotSocios"]}[Data]
+				in
+				    dbo_Fact_SnapshotSocios
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,42 @@
+table Dim_MetodoPago
+	lineageTag: 0ad0a351-2bb7-4354-939e-63ade9ac760a
+
+	column sk_metodo
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 5ba193fe-dd67-4285-81dc-570ba9a75208
+		summarizeBy: none
+		sourceColumn: sk_metodo
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column codigo_metodo
+		dataType: string
+		lineageTag: bf33e0be-68fc-4d91-abfa-9479408992b3
+		summarizeBy: none
+		sourceColumn: codigo_metodo
+
+		annotation SummarizationSetBy = Automatic
+
+	column nombre_metodo
+		dataType: string
+		lineageTag: 75a1bdd0-ecac-46a5-8b81-10a03e433e71
+		summarizeBy: none
+		sourceColumn: nombre_metodo
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Dim_MetodoPago = m
+		mode: import
+		source =
+				let
+				    Origen = Sql.Database("localhost", "DM_SmartFit"),
+				    dbo_Dim_MetodoPago = Origen{[Schema="dbo",Item="Dim_MetodoPago"]}[Data]
+				in
+				    dbo_Dim_MetodoPago
+
+	annotation PBI_ResultType = Table
+

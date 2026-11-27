@@ -1,0 +1,190 @@
+table Dim_Socio
+	lineageTag: f43ebb8b-f9b2-4a1d-adac-25cb3c38254f
+
+	column sk_socio
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 884c3a9c-137d-45d5-8b88-a8b53f2b3b8a
+		summarizeBy: none
+		sourceColumn: sk_socio
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column id_socio
+		dataType: int64
+		formatString: 0
+		lineageTag: 13d46322-2ab1-47aa-b727-a12f3af0b426
+		summarizeBy: sum
+		sourceColumn: id_socio
+
+		annotation SummarizationSetBy = Automatic
+
+	column dni
+		dataType: string
+		lineageTag: 6e012e54-6003-4706-b871-2df1a7068a35
+		summarizeBy: none
+		sourceColumn: dni
+
+		annotation SummarizationSetBy = Automatic
+
+	column nombre_completo
+		dataType: string
+		lineageTag: aa54c3fd-e7b6-4c31-905b-a46454ff560c
+		summarizeBy: none
+		sourceColumn: nombre_completo
+
+		annotation SummarizationSetBy = Automatic
+
+	column sexo
+		dataType: string
+		lineageTag: 1d2d2006-aa62-4e92-b8fd-4faa478edc81
+		summarizeBy: none
+		sourceColumn: sexo
+
+		annotation SummarizationSetBy = Automatic
+
+	column fecha_nacimiento
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 8f70282c-332d-408d-a512-dd3c1e7a4a8e
+		summarizeBy: none
+		sourceColumn: fecha_nacimiento
+
+		variation Variación
+			isDefault
+			relationship: 7f2adbf9-196e-42e1-b7eb-0a686dbd2048
+			defaultHierarchy: LocalDateTable_b6311412-3fb7-4bb3-94cc-a966e0485969.'Jerarquía de fechas'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column edad
+		dataType: int64
+		formatString: 0
+		lineageTag: 7a2a076e-9df8-4dfe-a62a-e560ad434a2d
+		summarizeBy: sum
+		sourceColumn: edad
+
+		annotation SummarizationSetBy = Automatic
+
+	column rango_edad
+		dataType: string
+		lineageTag: 8ec94ee4-fbae-4f1f-9b49-f1d752d45648
+		summarizeBy: none
+		sourceColumn: rango_edad
+
+		annotation SummarizationSetBy = Automatic
+
+	column distrito_residencia
+		dataType: string
+		lineageTag: 69c4387c-2b3a-4ef9-8745-802d14b53f11
+		summarizeBy: none
+		sourceColumn: distrito_residencia
+
+		annotation SummarizationSetBy = Automatic
+
+	column vive_cerca_sede
+		dataType: string
+		lineageTag: 25d67e4b-8b37-4657-84b0-81afabb19252
+		summarizeBy: none
+		sourceColumn: vive_cerca_sede
+
+		annotation SummarizationSetBy = Automatic
+
+	column canal_registro
+		dataType: string
+		lineageTag: 70db5e67-653f-42f9-ad96-05271c59f2c6
+		summarizeBy: none
+		sourceColumn: canal_registro
+
+		annotation SummarizationSetBy = Automatic
+
+	column fecha_registro
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: ed11bd85-5637-4c90-82ce-c42d2138c088
+		summarizeBy: none
+		sourceColumn: fecha_registro
+
+		variation Variación
+			isDefault
+			relationship: 1c091129-3c4a-40c8-9b6c-b26c14aa424b
+			defaultHierarchy: LocalDateTable_08cc1727-a40e-4464-a0ea-6467d5866a31.'Jerarquía de fechas'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column plan_vigente
+		dataType: string
+		lineageTag: 997d5cec-b78d-43ef-9855-7e612b9b3e2a
+		summarizeBy: none
+		sourceColumn: plan_vigente
+
+		annotation SummarizationSetBy = Automatic
+
+	column nro_membresia
+		dataType: int64
+		formatString: 0
+		lineageTag: 07c87855-55bb-4d94-a0bf-8e004674ba82
+		summarizeBy: sum
+		sourceColumn: nro_membresia
+
+		annotation SummarizationSetBy = Automatic
+
+	column fecha_inicio_vig
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: b3a1ede9-79e1-4014-b812-a73ec103b10d
+		summarizeBy: none
+		sourceColumn: fecha_inicio_vig
+
+		variation Variación
+			isDefault
+			relationship: df86f0dd-7df9-495c-81a5-5056295abe49
+			defaultHierarchy: LocalDateTable_55aa938f-eeb0-4ebe-b7a9-63560f5d95d3.'Jerarquía de fechas'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column fecha_fin_vig
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 84351f4a-9b66-41ae-b337-eaa85a784e3a
+		summarizeBy: none
+		sourceColumn: fecha_fin_vig
+
+		variation Variación
+			isDefault
+			relationship: 6a26b19a-247f-488a-918d-7872e02b08df
+			defaultHierarchy: LocalDateTable_b3de65a0-4b36-4c34-affe-a07479374541.'Jerarquía de fechas'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column es_actual
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: ebd9c25e-77e2-4e66-a6ce-1e13bac24a99
+		summarizeBy: none
+		sourceColumn: es_actual
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Dim_Socio = m
+		mode: import
+		source =
+				let
+				    Origen = Sql.Database("localhost", "DM_SmartFit"),
+				    dbo_Dim_Socio = Origen{[Schema="dbo",Item="Dim_Socio"]}[Data]
+				in
+				    dbo_Dim_Socio
+
+	annotation PBI_ResultType = Table
+

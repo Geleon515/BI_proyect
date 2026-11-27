@@ -1,0 +1,48 @@
+table Dim_ConceptoPago
+	lineageTag: a06ca433-ea5b-498d-b510-0f460a7019b9
+
+	column sk_concepto
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 91e8fe31-fc77-4633-8ca9-cb6451853915
+		summarizeBy: none
+		sourceColumn: sk_concepto
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column codigo_concepto
+		dataType: string
+		lineageTag: 4f80f173-4390-4397-9e9c-d7582f3f61c5
+		summarizeBy: none
+		sourceColumn: codigo_concepto
+
+		annotation SummarizationSetBy = Automatic
+
+	column nombre_concepto
+		dataType: string
+		lineageTag: e57f4d8f-f5d8-4cad-9429-fda669f2f628
+		summarizeBy: none
+		sourceColumn: nombre_concepto
+
+		annotation SummarizationSetBy = Automatic
+
+	column periodicidad
+		dataType: string
+		lineageTag: bd703d91-b42a-4a17-a3f8-d040920c110b
+		summarizeBy: none
+		sourceColumn: periodicidad
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Dim_ConceptoPago = m
+		mode: import
+		source =
+				let
+				    Origen = Sql.Database("localhost", "DM_SmartFit"),
+				    dbo_Dim_ConceptoPago = Origen{[Schema="dbo",Item="Dim_ConceptoPago"]}[Data]
+				in
+				    dbo_Dim_ConceptoPago
+

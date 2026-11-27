@@ -1,0 +1,204 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 0,
+        "y": 595.34613142785656
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 842.646501169255,
+            "y": 1845.1714268588976
+          },
+          "nodeIndex": "Dim_Canal",
+          "nodeLineageTag": "c261b980-ab51-4aa3-87a9-c5e1abaa2144",
+          "size": {
+            "height": 176,
+            "width": 234
+          },
+          "zIndex": 1
+        },
+        {
+          "location": {
+            "x": 1277.4466161932171,
+            "y": 951.03244909758519
+          },
+          "nodeIndex": "Dim_ConceptoPago",
+          "nodeLineageTag": "a06ca433-ea5b-498d-b510-0f460a7019b9",
+          "size": {
+            "height": 176,
+            "width": 234
+          },
+          "zIndex": 2
+        },
+        {
+          "location": {
+            "x": 744.053226899053,
+            "y": 1235.4136968300904
+          },
+          "nodeIndex": "Dim_Hora",
+          "nodeLineageTag": "c17f6ea0-4258-445f-85f2-addfada897bd",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 3
+        },
+        {
+          "location": {
+            "x": 1121.65575638425,
+            "y": 614.60106582336311
+          },
+          "nodeIndex": "Dim_MetodoPago",
+          "nodeLineageTag": "0ad0a351-2bb7-4354-939e-63ade9ac760a",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 4
+        },
+        {
+          "location": {
+            "x": 634.04567176385888,
+            "y": 544.61195748768478
+          },
+          "nodeIndex": "Dim_Plan",
+          "nodeLineageTag": "0ee75e75-236d-4e3e-9719-2a36930e68b3",
+          "size": {
+            "height": 272,
+            "width": 234
+          },
+          "zIndex": 14
+        },
+        {
+          "location": {
+            "x": 1114.8944948184244,
+            "y": 1185.2776097543212
+          },
+          "nodeIndex": "Dim_Promocion",
+          "nodeLineageTag": "d96b8f1f-6f53-4ffb-bebf-107a9957dade",
+          "size": {
+            "height": 248,
+            "width": 234
+          },
+          "zIndex": 5
+        },
+        {
+          "location": {
+            "x": 341.72367609024775,
+            "y": 514.6189296511825
+          },
+          "nodeIndex": "Dim_Sede",
+          "nodeLineageTag": "73692737-8fa6-4fc3-99a9-3c060d8412f5",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 6
+        },
+        {
+          "location": {
+            "x": 459.3482546689479,
+            "y": 876.92152216243187
+          },
+          "nodeIndex": "Dim_Socio",
+          "nodeLineageTag": "f43ebb8b-f9b2-4a1d-adac-25cb3c38254f",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 7
+        },
+        {
+          "location": {
+            "x": 666.99040407414452,
+            "y": 184.87557085975095
+          },
+          "nodeIndex": "Dim_Tiempo",
+          "nodeLineageTag": "3964a250-96b2-4de9-9ebb-921418858c64",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 8
+        },
+        {
+          "location": {
+            "x": 1134.8236945366136,
+            "y": 1847.6295078248477
+          },
+          "nodeIndex": "Dim_TipoMovimiento",
+          "nodeLineageTag": "d8222e25-66f0-4d66-8b05-2cbd7ac98c66",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 9
+        },
+        {
+          "location": {
+            "x": 50,
+            "y": 731.61450338680379
+          },
+          "nodeIndex": "Fact_Asistencia",
+          "nodeLineageTag": "0a8292cc-2f17-4254-af96-59f83dce41e3",
+          "size": {
+            "height": 296,
+            "width": 234
+          },
+          "zIndex": 13
+        },
+        {
+          "location": {
+            "x": 986.98377126510525,
+            "y": 1488.2659426797686
+          },
+          "nodeIndex": "Fact_MovMembresia",
+          "nodeLineageTag": "fc083c0d-9bf1-4758-a765-c553f48972fa",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 10
+        },
+        {
+          "location": {
+            "x": 938.33360025176751,
+            "y": 825.23342215855018
+          },
+          "nodeIndex": "Fact_Pagos",
+          "nodeLineageTag": "f1a3f22a-9568-4729-929e-6f1856baca67",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 11
+        },
+        {
+          "location": {
+            "x": 462.36863506126019,
+            "y": -50
+          },
+          "nodeIndex": "Fact_SnapshotSocios",
+          "nodeLineageTag": "b08409f9-a999-45f9-a8a3-223c08aa0a0a",
+          "size": {
+            "height": 176,
+            "width": 234
+          },
+          "zIndex": 12
+        }
+      ],
+      "name": "Todas las tablas",
+      "zoomValue": 98.497326758076326,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "Todas las tablas",
+  "defaultDiagram": "Todas las tablas"
+}

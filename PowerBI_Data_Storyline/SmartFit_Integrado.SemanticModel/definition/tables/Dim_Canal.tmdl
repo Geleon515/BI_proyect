@@ -1,0 +1,50 @@
+table Dim_Canal
+	lineageTag: c261b980-ab51-4aa3-87a9-c5e1abaa2144
+
+	column sk_canal
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 71f0e822-7a50-4f08-bd2a-e964c3168aff
+		summarizeBy: none
+		sourceColumn: sk_canal
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column codigo_canal
+		dataType: string
+		lineageTag: 21dbb207-1efd-4212-9c03-2b6edd69797b
+		summarizeBy: none
+		sourceColumn: codigo_canal
+
+		annotation SummarizationSetBy = Automatic
+
+	column nombre_canal
+		dataType: string
+		lineageTag: 463ea4ae-d0e9-4c93-b0ca-40e71ed8ff2b
+		summarizeBy: none
+		sourceColumn: nombre_canal
+
+		annotation SummarizationSetBy = Automatic
+
+	column tipo_canal
+		dataType: string
+		lineageTag: 701f80ad-f258-4129-9ba3-170868681202
+		summarizeBy: none
+		sourceColumn: tipo_canal
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Dim_Canal = m
+		mode: import
+		source =
+				let
+				    Origen = Sql.Database("localhost", "DM_SmartFit"),
+				    dbo_Dim_Canal = Origen{[Schema="dbo",Item="Dim_Canal"]}[Data]
+				in
+				    dbo_Dim_Canal
+
+	annotation PBI_ResultType = Table
+

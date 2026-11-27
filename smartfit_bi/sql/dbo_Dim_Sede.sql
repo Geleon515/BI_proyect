@@ -1,0 +1,1 @@
+SELECT * FROM DM_SmartFit.dbo.Dim_Sede;

@@ -1,0 +1,12 @@
+﻿<?xml version="1.0"?>
+<DTS:ConnectionManager xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:ObjectName="LocalHost.DM_SmartFit"
+  DTS:DTSID="{075EBA52-FCB1-4B6E-A4B2-52EBB71A102C}"
+  DTS:CreationName="OLEDB">
+  <DTS:ObjectData>
+    <DTS:ConnectionManager
+      DTS:ConnectRetryCount="1"
+      DTS:ConnectRetryInterval="5"
+      DTS:ConnectionString="Data Source=.;Initial Catalog=DM_SmartFit;Provider=MSOLEDBSQL.1;Integrated Security=SSPI;Application Name=SSIS-ETL_SmartFit-{075EBA52-FCB1-4B6E-A4B2-52EBB71A102C}LocalHost.DM_SmartFit;Auto Translate=False;" />
+  </DTS:ObjectData>
+</DTS:ConnectionManager>

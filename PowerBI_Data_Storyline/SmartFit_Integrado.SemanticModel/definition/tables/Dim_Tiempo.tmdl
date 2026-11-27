@@ -1,0 +1,193 @@
+table Dim_Tiempo
+	lineageTag: 3964a250-96b2-4de9-9ebb-921418858c64
+	dataCategory: Time
+
+	column sk_tiempo
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: d541a974-38c4-45da-bb79-33ab16089651
+		summarizeBy: none
+		sourceColumn: sk_tiempo
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column fecha
+		dataType: dateTime
+		isKey
+		formatString: Long Date
+		lineageTag: 989f17b0-8292-4228-96c1-645de6169c70
+		summarizeBy: none
+		sourceColumn: fecha
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column anio
+		dataType: int64
+		formatString: 0
+		lineageTag: fbf2531d-7139-4893-83f3-b676fa837340
+		summarizeBy: sum
+		sourceColumn: anio
+
+		annotation SummarizationSetBy = Automatic
+
+	column semestre
+		dataType: int64
+		formatString: 0
+		lineageTag: c7112f21-4203-41de-bdb0-552a5cde3630
+		summarizeBy: sum
+		sourceColumn: semestre
+
+		annotation SummarizationSetBy = Automatic
+
+	column trimestre
+		dataType: int64
+		formatString: 0
+		lineageTag: b04a2fcf-e118-4ed9-aee7-4c5a1bf193d7
+		summarizeBy: sum
+		sourceColumn: trimestre
+
+		annotation SummarizationSetBy = Automatic
+
+	column nombre_trimestre
+		dataType: string
+		lineageTag: ce71ea54-f924-426d-9a4d-2d0918e3ab36
+		summarizeBy: none
+		sourceColumn: nombre_trimestre
+
+		annotation SummarizationSetBy = Automatic
+
+	column mes
+		dataType: int64
+		formatString: 0
+		lineageTag: eb396cc0-f2f2-4070-a496-e735c7c583e8
+		summarizeBy: sum
+		sourceColumn: mes
+
+		annotation SummarizationSetBy = Automatic
+
+	column nombre_mes
+		dataType: string
+		lineageTag: c47d38f4-bb4f-401c-8418-5f7d463f579c
+		summarizeBy: none
+		sourceColumn: nombre_mes
+		sortByColumn: mes
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column anio_mes
+		dataType: string
+		lineageTag: 553ad7b3-0c97-4daa-ac7f-68d11c569978
+		summarizeBy: none
+		sourceColumn: anio_mes
+
+		annotation SummarizationSetBy = Automatic
+
+	column semana_iso
+		dataType: int64
+		formatString: 0
+		lineageTag: ec869787-903d-4369-a91a-21c058e4b11b
+		summarizeBy: sum
+		sourceColumn: semana_iso
+
+		annotation SummarizationSetBy = Automatic
+
+	column dia
+		dataType: int64
+		formatString: 0
+		lineageTag: 6f26a925-e58a-4b14-ab4d-1293c3cae596
+		summarizeBy: sum
+		sourceColumn: dia
+
+		annotation SummarizationSetBy = Automatic
+
+	column dia_semana
+		dataType: int64
+		formatString: 0
+		lineageTag: 86d3dc07-0c5b-491b-840b-60ea62fed819
+		summarizeBy: sum
+		sourceColumn: dia_semana
+
+		annotation SummarizationSetBy = Automatic
+
+	column nombre_dia
+		dataType: string
+		lineageTag: 69a840c8-5ada-4b0f-b6f4-0a0bfaab9d8e
+		summarizeBy: none
+		sourceColumn: nombre_dia
+		sortByColumn: dia_semana
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column es_fin_semana
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 4b850613-1970-4db0-b859-8114768dd498
+		summarizeBy: none
+		sourceColumn: es_fin_semana
+
+		annotation SummarizationSetBy = Automatic
+
+	column es_feriado
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: e422804a-bc2a-48eb-a61a-7cef5f51eea3
+		summarizeBy: none
+		sourceColumn: es_feriado
+
+		annotation SummarizationSetBy = Automatic
+
+	column nombre_feriado
+		dataType: string
+		lineageTag: ff2b3927-b2cd-45b5-a116-8cc05a5c2385
+		summarizeBy: none
+		sourceColumn: nombre_feriado
+
+		annotation SummarizationSetBy = Automatic
+
+	column temporada
+		dataType: string
+		lineageTag: 8329c372-fae5-4807-bd85-2456ea3c6304
+		summarizeBy: none
+		sourceColumn: temporada
+
+		annotation SummarizationSetBy = Automatic
+
+	hierarchy Calendario
+		lineageTag: 8d1d73ff-9b2a-4ac8-85f0-6772deee03ed
+
+		level anio
+			lineageTag: c3d36ef3-36f3-45c6-9e17-551bda8c4a95
+			column: anio
+
+		level nombre_trimestre
+			lineageTag: 56315571-c1b1-4f55-ad1a-42071bd33024
+			column: nombre_trimestre
+
+		level nombre_mes
+			lineageTag: 56c0cbae-7c4a-4b4f-936a-0ba743a0ca5d
+			column: nombre_mes
+
+		level fecha
+			lineageTag: 92f7e950-b449-41e9-b593-d7e9fd669440
+			column: fecha
+
+	partition Dim_Tiempo = m
+		mode: import
+		source =
+				let
+				    Origen = Sql.Database("localhost", "DM_SmartFit"),
+				    dbo_Dim_Tiempo = Origen{[Schema="dbo",Item="Dim_Tiempo"]}[Data]
+				in
+				    dbo_Dim_Tiempo
+
+	annotation PBI_ResultType = Table
+

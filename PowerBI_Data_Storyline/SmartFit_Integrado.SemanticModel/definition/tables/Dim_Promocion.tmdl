@@ -1,0 +1,77 @@
+table Dim_Promocion
+	lineageTag: d96b8f1f-6f53-4ffb-bebf-107a9957dade
+
+	column sk_promocion
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: db840316-57da-4beb-be0e-6ea0a0063a6b
+		summarizeBy: none
+		sourceColumn: sk_promocion
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column id_promocion
+		dataType: int64
+		formatString: 0
+		lineageTag: 80a866bf-7d3c-4482-829e-a3c0f8df1c96
+		summarizeBy: sum
+		sourceColumn: id_promocion
+
+		annotation SummarizationSetBy = Automatic
+
+	column codigo_promocion
+		dataType: string
+		lineageTag: 14bfe8dc-30eb-41ec-b650-07d4b3787c8c
+		summarizeBy: none
+		sourceColumn: codigo_promocion
+
+		annotation SummarizationSetBy = Automatic
+
+	column nombre_promocion
+		dataType: string
+		lineageTag: aaca1f0b-c0f2-4443-b7e0-46950362d839
+		summarizeBy: none
+		sourceColumn: nombre_promocion
+
+		annotation SummarizationSetBy = Automatic
+
+	column tipo_promocion
+		dataType: string
+		lineageTag: 15d4b322-9713-487b-a472-791c6b603d4f
+		summarizeBy: none
+		sourceColumn: tipo_promocion
+
+		annotation SummarizationSetBy = Automatic
+
+	column dto_inscripcion_pct
+		dataType: int64
+		formatString: 0
+		lineageTag: 9daeca34-9173-40f6-b3e9-8e1547f3a452
+		summarizeBy: sum
+		sourceColumn: dto_inscripcion_pct
+
+		annotation SummarizationSetBy = Automatic
+
+	column dto_primer_mes_pct
+		dataType: int64
+		formatString: 0
+		lineageTag: 612abbc9-4fe1-4f8d-9905-a0a53f2c9a4d
+		summarizeBy: sum
+		sourceColumn: dto_primer_mes_pct
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Dim_Promocion = m
+		mode: import
+		source =
+				let
+				    Origen = Sql.Database("localhost", "DM_SmartFit"),
+				    dbo_Dim_Promocion = Origen{[Schema="dbo",Item="Dim_Promocion"]}[Data]
+				in
+				    dbo_Dim_Promocion
+
+	annotation PBI_ResultType = Table
+

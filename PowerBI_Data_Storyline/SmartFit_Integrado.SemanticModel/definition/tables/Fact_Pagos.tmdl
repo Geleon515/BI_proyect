@@ -1,0 +1,218 @@
+table Fact_Pagos
+	lineageTag: f1a3f22a-9568-4729-929e-6f1856baca67
+
+	measure Ingresos = SUM(Fact_Pagos[monto_cobrado])
+		formatString: "S/"\ #,0.00;-"S/"\ #,0.00;"S/"\ #,0.00
+		lineageTag: 266ae971-f2b1-4998-8f85-a99334c9b036
+
+		annotation PBI_FormatHint = {"currencyCulture":"es-PE"}
+
+	measure 'Ingresos Año Anterior' = CALCULATE([Ingresos], SAMEPERIODLASTYEAR(Dim_Tiempo[fecha]))
+		formatString: "S/"\ #,0.00;-"S/"\ #,0.00;"S/"\ #,0.00
+		lineageTag: 9552846d-7294-445d-bfec-13752cbb530d
+
+		annotation PBI_FormatHint = {"currencyCulture":"es-PE"}
+
+	measure 'Crecimiento YoY %' = DIVIDE([Ingresos] - [Ingresos Año Anterior], [Ingresos Año Anterior])
+		formatString: 0.00\ %;-0.00\ %;0.00\ %
+		lineageTag: 0e2daa7c-e1c4-4298-86d8-1512f8255d5e
+
+	measure 'Ingresos YTD' = TOTALYTD([Ingresos], Dim_Tiempo[fecha])
+		formatString: "S/"\ #,0.00;-"S/"\ #,0.00;"S/"\ #,0.00
+		lineageTag: 1adcf65e-642c-4736-8979-ffc8cfafb314
+
+		annotation PBI_FormatHint = {"currencyCulture":"es-PE"}
+
+	measure 'Cobros Rechazados' = CALCULATE(COUNTROWS(Fact_Pagos), Fact_Pagos[es_rechazado] = TRUE())
+		formatString: #,0
+		lineageTag: 0c65168f-4e06-483b-9de5-219bdeeef42f
+
+	measure '% Rechazo' = DIVIDE([Cobros Rechazados], COUNTROWS(Fact_Pagos))
+		formatString: 0.0%
+		lineageTag: 8843d69b-abe0-4d7e-81d0-1be1977f0004
+
+	measure 'Intentos de cobro' = SUM(Fact_Pagos[cantidad_pagos])
+		formatString: #,0
+		lineageTag: 3a99e521-d6b9-4a7a-825d-882d38aa52cc
+
+	measure 'Tasa de rechazo de cobro' = DIVIDE([Cobros Rechazados], [Intentos de cobro])
+		formatString: 0.00%
+		lineageTag: a3ba0eb1-bf73-41fe-9589-65ae21cd36fc
+
+	measure 'Monto no cobrado' = SUM(Fact_Pagos[monto_intentado]) - [Ingresos]
+		formatString: "S/ " #,0
+		lineageTag: 0bcc9ab0-f2bf-44b9-94fe-600ad24f8ca2
+
+	measure 'Tasa de rechazo en sedes destacadas' = VAR SedeActual = SELECTEDVALUE(Dim_Sede[nombre_sede]) VAR Tasas = ADDCOLUMNS(ALLSELECTED(Dim_Sede[nombre_sede]), "@Tasa", CALCULATE([Tasa de rechazo de cobro], REMOVEFILTERS(Dim_MetodoPago))) VAR Sedes = TOPN(8, FILTER(Tasas, NOT ISBLANK([@Tasa])), [@Tasa], DESC, Dim_Sede[nombre_sede], ASC) RETURN IF(CONTAINS(Sedes, Dim_Sede[nombre_sede], SedeActual), [Tasa de rechazo de cobro])
+		formatString: 0.00%
+		lineageTag: a9016282-70a3-4017-a8d2-c947183f157a
+
+	column sk_tiempo
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: c2b64375-8430-4af0-b73b-0d9f3e4f3f53
+		summarizeBy: none
+		sourceColumn: sk_tiempo
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column sk_socio
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 1eaecf75-2e5d-4405-8f0f-7771cc73fe86
+		summarizeBy: none
+		sourceColumn: sk_socio
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column sk_sede
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: b2b35902-dc24-4b3d-ad36-7a5384b2f5c9
+		summarizeBy: none
+		sourceColumn: sk_sede
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column sk_plan
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: e01759eb-7e5b-4082-83a2-ff306e1b6706
+		summarizeBy: none
+		sourceColumn: sk_plan
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column sk_concepto
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: eef6c36a-061c-44ba-9fa5-234a6707d9f4
+		summarizeBy: none
+		sourceColumn: sk_concepto
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column sk_metodo
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 74120c6d-4145-436c-9c5f-f8c7ec41d207
+		summarizeBy: none
+		sourceColumn: sk_metodo
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column sk_promocion
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: b1e56e21-7075-4ea3-aef9-bab754a74e2e
+		summarizeBy: none
+		sourceColumn: sk_promocion
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column id_pago
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: ea07d6f9-46db-484a-9a4c-67acb6492ef2
+		summarizeBy: sum
+		sourceColumn: id_pago
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column id_membresia
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 38acd219-5f13-4061-a182-5539a796937d
+		summarizeBy: sum
+		sourceColumn: id_membresia
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column nro_intento
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 42d82d70-879c-4049-a6b6-752a8d91f8c3
+		summarizeBy: sum
+		sourceColumn: nro_intento
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column monto_intentado
+		dataType: double
+		lineageTag: 3f36f7d7-bbfd-4f84-9f80-dbbd981db2b8
+		summarizeBy: sum
+		sourceColumn: monto_intentado
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column monto_cobrado
+		dataType: double
+		lineageTag: cfc67d38-4c8c-48c4-ab7e-bbd8116d46bb
+		summarizeBy: sum
+		sourceColumn: monto_cobrado
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column es_rechazado
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 67c8bd6b-beec-4347-8d96-d0a3c09128e1
+		summarizeBy: none
+		sourceColumn: es_rechazado
+
+		annotation SummarizationSetBy = Automatic
+
+	column cantidad_pagos
+		dataType: int64
+		formatString: 0
+		lineageTag: 96596e00-23b9-437b-8256-03be34bb1c7e
+		summarizeBy: sum
+		sourceColumn: cantidad_pagos
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Fact_Pagos = m
+		mode: import
+		source =
+				let
+				    Origen = Sql.Database("localhost", "DM_SmartFit"),
+				    dbo_Fact_Pagos = Origen{[Schema="dbo",Item="Fact_Pagos"]}[Data]
+				in
+				    dbo_Fact_Pagos
+
+	annotation PBI_ResultType = Table
+

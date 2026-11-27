@@ -1,0 +1,1351 @@
+{
+  "name": "SemanticModel",
+  "compatibilityLevel": 1600,
+  "model": {
+    "culture": "es-PE",
+    "dataSources": [
+      {
+        "type": "structured",
+        "name": "SQL/localhost;DM_SmartFit",
+        "connectionDetails": {
+          "protocol": "tds",
+          "address": {
+            "server": "localhost\\SQL2025",
+            "database": "DM_SmartFit"
+          },
+          "authentication": null,
+          "query": null
+        },
+        "credential": {
+          "AuthenticationKind": "ServiceAccount",
+          "kind": "SQL",
+          "path": "localhost\\sql2025;DM_SmartFit",
+          "EncryptConnection": false
+        }
+      }
+    ],
+    "tables": [
+      {
+        "name": "Dim_Canal",
+        "columns": [
+          {
+            "name": "sk_canal",
+            "dataType": "int64",
+            "isHidden": true,
+            "sourceColumn": "sk_canal"
+          },
+          {
+            "name": "codigo_canal",
+            "dataType": "string",
+            "sourceColumn": "codigo_canal"
+          },
+          {
+            "name": "nombre_canal",
+            "dataType": "string",
+            "sourceColumn": "nombre_canal"
+          },
+          {
+            "name": "tipo_canal",
+            "dataType": "string",
+            "sourceColumn": "tipo_canal"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Partition",
+            "dataView": "full",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = #\"SQL/localhost;DM_SmartFit\",",
+                "    dbo_Dim_Canal = Source{[Schema=\"dbo\",Item=\"Dim_Canal\"]}[Data]",
+                "in",
+                "    dbo_Dim_Canal"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "Dim_ConceptoPago",
+        "columns": [
+          {
+            "name": "sk_concepto",
+            "dataType": "int64",
+            "isHidden": true,
+            "sourceColumn": "sk_concepto"
+          },
+          {
+            "name": "codigo_concepto",
+            "dataType": "string",
+            "sourceColumn": "codigo_concepto"
+          },
+          {
+            "name": "nombre_concepto",
+            "dataType": "string",
+            "sourceColumn": "nombre_concepto"
+          },
+          {
+            "name": "periodicidad",
+            "dataType": "string",
+            "sourceColumn": "periodicidad"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Partition",
+            "dataView": "full",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = #\"SQL/localhost;DM_SmartFit\",",
+                "    dbo_Dim_ConceptoPago = Source{[Schema=\"dbo\",Item=\"Dim_ConceptoPago\"]}[Data]",
+                "in",
+                "    dbo_Dim_ConceptoPago"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "Dim_Hora",
+        "columns": [
+          {
+            "name": "sk_hora",
+            "dataType": "int64",
+            "isHidden": true,
+            "sourceColumn": "sk_hora"
+          },
+          {
+            "name": "hora_texto",
+            "dataType": "string",
+            "sourceColumn": "hora_texto"
+          },
+          {
+            "name": "franja_horaria",
+            "dataType": "string",
+            "sourceColumn": "franja_horaria",
+            "sortByColumn": "orden_franja"
+          },
+          {
+            "name": "orden_franja",
+            "dataType": "int64",
+            "sourceColumn": "orden_franja"
+          },
+          {
+            "name": "es_hora_pico",
+            "dataType": "boolean",
+            "sourceColumn": "es_hora_pico"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Partition",
+            "dataView": "full",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = #\"SQL/localhost;DM_SmartFit\",",
+                "    dbo_Dim_Hora = Source{[Schema=\"dbo\",Item=\"Dim_Hora\"]}[Data]",
+                "in",
+                "    dbo_Dim_Hora"
+              ]
+            }
+          }
+        ],
+        "hierarchies": [
+          {
+            "name": "Horario",
+            "levels": [
+              {
+                "name": "franja_horaria",
+                "ordinal": 0,
+                "column": "franja_horaria"
+              },
+              {
+                "name": "hora_texto",
+                "ordinal": 1,
+                "column": "hora_texto"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Dim_MetodoPago",
+        "columns": [
+          {
+            "name": "sk_metodo",
+            "dataType": "int64",
+            "isHidden": true,
+            "sourceColumn": "sk_metodo"
+          },
+          {
+            "name": "codigo_metodo",
+            "dataType": "string",
+            "sourceColumn": "codigo_metodo"
+          },
+          {
+            "name": "nombre_metodo",
+            "dataType": "string",
+            "sourceColumn": "nombre_metodo"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Partition",
+            "dataView": "full",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = #\"SQL/localhost;DM_SmartFit\",",
+                "    dbo_Dim_MetodoPago = Source{[Schema=\"dbo\",Item=\"Dim_MetodoPago\"]}[Data]",
+                "in",
+                "    dbo_Dim_MetodoPago"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "Dim_Plan",
+        "columns": [
+          {
+            "name": "sk_plan",
+            "dataType": "int64",
+            "isHidden": true,
+            "sourceColumn": "sk_plan"
+          },
+          {
+            "name": "id_plan",
+            "dataType": "int64",
+            "sourceColumn": "id_plan"
+          },
+          {
+            "name": "codigo_plan",
+            "dataType": "string",
+            "sourceColumn": "codigo_plan"
+          },
+          {
+            "name": "nombre_plan",
+            "dataType": "string",
+            "sourceColumn": "nombre_plan"
+          },
+          {
+            "name": "acceso_multisede",
+            "dataType": "string",
+            "sourceColumn": "acceso_multisede"
+          },
+          {
+            "name": "clases_grupales",
+            "dataType": "string",
+            "sourceColumn": "clases_grupales"
+          },
+          {
+            "name": "invitados_mes",
+            "dataType": "int64",
+            "sourceColumn": "invitados_mes"
+          },
+          {
+            "name": "precio_actual",
+            "dataType": "double",
+            "sourceColumn": "precio_actual"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Partition",
+            "dataView": "full",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = #\"SQL/localhost;DM_SmartFit\",",
+                "    dbo_Dim_Plan = Source{[Schema=\"dbo\",Item=\"Dim_Plan\"]}[Data]",
+                "in",
+                "    dbo_Dim_Plan"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "Dim_Promocion",
+        "columns": [
+          {
+            "name": "sk_promocion",
+            "dataType": "int64",
+            "isHidden": true,
+            "sourceColumn": "sk_promocion"
+          },
+          {
+            "name": "id_promocion",
+            "dataType": "int64",
+            "sourceColumn": "id_promocion"
+          },
+          {
+            "name": "codigo_promocion",
+            "dataType": "string",
+            "sourceColumn": "codigo_promocion"
+          },
+          {
+            "name": "nombre_promocion",
+            "dataType": "string",
+            "sourceColumn": "nombre_promocion"
+          },
+          {
+            "name": "tipo_promocion",
+            "dataType": "string",
+            "sourceColumn": "tipo_promocion"
+          },
+          {
+            "name": "dto_inscripcion_pct",
+            "dataType": "int64",
+            "sourceColumn": "dto_inscripcion_pct"
+          },
+          {
+            "name": "dto_primer_mes_pct",
+            "dataType": "int64",
+            "sourceColumn": "dto_primer_mes_pct"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Partition",
+            "dataView": "full",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = #\"SQL/localhost;DM_SmartFit\",",
+                "    dbo_Dim_Promocion = Source{[Schema=\"dbo\",Item=\"Dim_Promocion\"]}[Data]",
+                "in",
+                "    dbo_Dim_Promocion"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "Dim_Sede",
+        "columns": [
+          {
+            "name": "sk_sede",
+            "dataType": "int64",
+            "isHidden": true,
+            "sourceColumn": "sk_sede"
+          },
+          {
+            "name": "id_sede",
+            "dataType": "int64",
+            "sourceColumn": "id_sede"
+          },
+          {
+            "name": "nombre_sede",
+            "dataType": "string",
+            "sourceColumn": "nombre_sede"
+          },
+          {
+            "name": "distrito",
+            "dataType": "string",
+            "sourceColumn": "distrito"
+          },
+          {
+            "name": "ciudad",
+            "dataType": "string",
+            "sourceColumn": "ciudad"
+          },
+          {
+            "name": "zona",
+            "dataType": "string",
+            "sourceColumn": "zona"
+          },
+          {
+            "name": "pais",
+            "dataType": "string",
+            "sourceColumn": "pais"
+          },
+          {
+            "name": "aforo",
+            "dataType": "int64",
+            "sourceColumn": "aforo"
+          },
+          {
+            "name": "fecha_apertura",
+            "dataType": "dateTime",
+            "sourceColumn": "fecha_apertura"
+          },
+          {
+            "name": "anio_apertura",
+            "dataType": "int64",
+            "sourceColumn": "anio_apertura"
+          },
+          {
+            "name": "tipo_sede",
+            "dataType": "string",
+            "sourceColumn": "tipo_sede"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Partition",
+            "dataView": "full",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = #\"SQL/localhost;DM_SmartFit\",",
+                "    dbo_Dim_Sede = Source{[Schema=\"dbo\",Item=\"Dim_Sede\"]}[Data]",
+                "in",
+                "    dbo_Dim_Sede"
+              ]
+            }
+          }
+        ],
+        "hierarchies": [
+          {
+            "name": "Geografia",
+            "levels": [
+              {
+                "name": "zona",
+                "ordinal": 0,
+                "column": "zona"
+              },
+              {
+                "name": "distrito",
+                "ordinal": 1,
+                "column": "distrito"
+              },
+              {
+                "name": "nombre_sede",
+                "ordinal": 2,
+                "column": "nombre_sede"
+              }
+            ]
+          },
+          {
+            "name": "Zona y sede",
+            "description": "Navegación por zona y sede en el informe de socios activos.",
+            "levels": [
+              {
+                "name": "Zona",
+                "ordinal": 0,
+                "column": "zona"
+              },
+              {
+                "name": "Sede",
+                "ordinal": 1,
+                "column": "nombre_sede"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Dim_Socio",
+        "columns": [
+          {
+            "name": "sk_socio",
+            "dataType": "int64",
+            "isHidden": true,
+            "sourceColumn": "sk_socio"
+          },
+          {
+            "name": "id_socio",
+            "dataType": "int64",
+            "sourceColumn": "id_socio"
+          },
+          {
+            "name": "dni",
+            "dataType": "string",
+            "sourceColumn": "dni"
+          },
+          {
+            "name": "nombre_completo",
+            "dataType": "string",
+            "sourceColumn": "nombre_completo"
+          },
+          {
+            "name": "sexo",
+            "dataType": "string",
+            "sourceColumn": "sexo"
+          },
+          {
+            "name": "fecha_nacimiento",
+            "dataType": "dateTime",
+            "sourceColumn": "fecha_nacimiento"
+          },
+          {
+            "name": "edad",
+            "dataType": "int64",
+            "sourceColumn": "edad"
+          },
+          {
+            "name": "rango_edad",
+            "dataType": "string",
+            "sourceColumn": "rango_edad"
+          },
+          {
+            "name": "distrito_residencia",
+            "dataType": "string",
+            "sourceColumn": "distrito_residencia"
+          },
+          {
+            "name": "vive_cerca_sede",
+            "dataType": "string",
+            "sourceColumn": "vive_cerca_sede"
+          },
+          {
+            "name": "canal_registro",
+            "dataType": "string",
+            "sourceColumn": "canal_registro"
+          },
+          {
+            "name": "fecha_registro",
+            "dataType": "dateTime",
+            "sourceColumn": "fecha_registro"
+          },
+          {
+            "name": "plan_vigente",
+            "dataType": "string",
+            "sourceColumn": "plan_vigente"
+          },
+          {
+            "name": "nro_membresia",
+            "dataType": "int64",
+            "sourceColumn": "nro_membresia"
+          },
+          {
+            "name": "fecha_inicio_vig",
+            "dataType": "dateTime",
+            "sourceColumn": "fecha_inicio_vig"
+          },
+          {
+            "name": "fecha_fin_vig",
+            "dataType": "dateTime",
+            "sourceColumn": "fecha_fin_vig"
+          },
+          {
+            "name": "es_actual",
+            "dataType": "boolean",
+            "sourceColumn": "es_actual"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Partition",
+            "dataView": "full",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = #\"SQL/localhost;DM_SmartFit\",",
+                "    dbo_Dim_Socio = Source{[Schema=\"dbo\",Item=\"Dim_Socio\"]}[Data]",
+                "in",
+                "    dbo_Dim_Socio"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "Dim_Tiempo",
+        "dataCategory": "Time",
+        "columns": [
+          {
+            "name": "sk_tiempo",
+            "dataType": "int64",
+            "isHidden": true,
+            "sourceColumn": "sk_tiempo"
+          },
+          {
+            "name": "fecha",
+            "dataType": "dateTime",
+            "isKey": true,
+            "sourceColumn": "fecha"
+          },
+          {
+            "name": "anio",
+            "dataType": "int64",
+            "sourceColumn": "anio"
+          },
+          {
+            "name": "semestre",
+            "dataType": "int64",
+            "sourceColumn": "semestre"
+          },
+          {
+            "name": "trimestre",
+            "dataType": "int64",
+            "sourceColumn": "trimestre"
+          },
+          {
+            "name": "nombre_trimestre",
+            "dataType": "string",
+            "sourceColumn": "nombre_trimestre"
+          },
+          {
+            "name": "mes",
+            "dataType": "int64",
+            "sourceColumn": "mes"
+          },
+          {
+            "name": "nombre_mes",
+            "dataType": "string",
+            "sourceColumn": "nombre_mes",
+            "sortByColumn": "mes"
+          },
+          {
+            "name": "anio_mes",
+            "dataType": "string",
+            "sourceColumn": "anio_mes"
+          },
+          {
+            "name": "semana_iso",
+            "dataType": "int64",
+            "sourceColumn": "semana_iso"
+          },
+          {
+            "name": "dia",
+            "dataType": "int64",
+            "sourceColumn": "dia"
+          },
+          {
+            "name": "dia_semana",
+            "dataType": "int64",
+            "sourceColumn": "dia_semana"
+          },
+          {
+            "name": "nombre_dia",
+            "dataType": "string",
+            "sourceColumn": "nombre_dia",
+            "sortByColumn": "dia_semana"
+          },
+          {
+            "name": "es_fin_semana",
+            "dataType": "boolean",
+            "sourceColumn": "es_fin_semana"
+          },
+          {
+            "name": "es_feriado",
+            "dataType": "boolean",
+            "sourceColumn": "es_feriado"
+          },
+          {
+            "name": "nombre_feriado",
+            "dataType": "string",
+            "sourceColumn": "nombre_feriado"
+          },
+          {
+            "name": "temporada",
+            "dataType": "string",
+            "sourceColumn": "temporada"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Partition",
+            "dataView": "full",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = #\"SQL/localhost;DM_SmartFit\",",
+                "    dbo_Dim_Tiempo = Source{[Schema=\"dbo\",Item=\"Dim_Tiempo\"]}[Data]",
+                "in",
+                "    dbo_Dim_Tiempo"
+              ]
+            }
+          }
+        ],
+        "hierarchies": [
+          {
+            "name": "Calendario",
+            "levels": [
+              {
+                "name": "anio",
+                "ordinal": 0,
+                "column": "anio"
+              },
+              {
+                "name": "nombre_trimestre",
+                "ordinal": 1,
+                "column": "nombre_trimestre"
+              },
+              {
+                "name": "nombre_mes",
+                "ordinal": 2,
+                "column": "nombre_mes"
+              },
+              {
+                "name": "fecha",
+                "ordinal": 3,
+                "column": "fecha"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Fact_Asistencia",
+        "columns": [
+          {
+            "name": "sk_tiempo",
+            "dataType": "int64",
+            "isHidden": true,
+            "sourceColumn": "sk_tiempo"
+          },
+          {
+            "name": "sk_hora",
+            "dataType": "int64",
+            "isHidden": true,
+            "sourceColumn": "sk_hora"
+          },
+          {
+            "name": "sk_socio",
+            "dataType": "int64",
+            "isHidden": true,
+            "sourceColumn": "sk_socio"
+          },
+          {
+            "name": "sk_sede",
+            "dataType": "int64",
+            "isHidden": true,
+            "sourceColumn": "sk_sede"
+          },
+          {
+            "name": "sk_plan",
+            "dataType": "int64",
+            "isHidden": true,
+            "sourceColumn": "sk_plan"
+          },
+          {
+            "name": "id_asistencia",
+            "dataType": "int64",
+            "sourceColumn": "id_asistencia"
+          },
+          {
+            "name": "cantidad_visitas",
+            "dataType": "int64",
+            "sourceColumn": "cantidad_visitas"
+          },
+          {
+            "name": "minutos_permanencia",
+            "dataType": "int64",
+            "sourceColumn": "minutos_permanencia"
+          },
+          {
+            "name": "es_otra_sede",
+            "dataType": "boolean",
+            "sourceColumn": "es_otra_sede"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Partition",
+            "dataView": "full",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = #\"SQL/localhost;DM_SmartFit\",",
+                "    dbo_Fact_Asistencia = Source{[Schema=\"dbo\",Item=\"Fact_Asistencia\"]}[Data]",
+                "in",
+                "    dbo_Fact_Asistencia"
+              ]
+            }
+          }
+        ],
+        "measures": [
+          {
+            "name": "Visitas",
+            "expression": " SUM(Fact_Asistencia[cantidad_visitas])",
+            "formatString": "0"
+          },
+          {
+            "name": "Permanencia Promedio",
+            "expression": " AVERAGE(Fact_Asistencia[minutos_permanencia])",
+            "formatString": "0.0"
+          },
+          {
+            "name": "Socios que Asistieron",
+            "expression": " CALCULATE(DISTINCTCOUNT(Dim_Socio[id_socio]), Fact_Asistencia)",
+            "formatString": "0"
+          },
+          {
+            "name": "% Visitas Otra Sede",
+            "expression": " DIVIDE(CALCULATE([Visitas], Fact_Asistencia[es_otra_sede] = TRUE()), [Visitas])",
+            "formatString": "0.00 %;-0.00 %;0.00 %"
+          }
+        ]
+      },
+      {
+        "name": "Fact_MovMembresia",
+        "columns": [
+          {
+            "name": "sk_tiempo",
+            "dataType": "int64",
+            "isHidden": true,
+            "sourceColumn": "sk_tiempo"
+          },
+          {
+            "name": "sk_socio",
+            "dataType": "int64",
+            "isHidden": true,
+            "sourceColumn": "sk_socio"
+          },
+          {
+            "name": "sk_sede",
+            "dataType": "int64",
+            "isHidden": true,
+            "sourceColumn": "sk_sede"
+          },
+          {
+            "name": "sk_plan",
+            "dataType": "int64",
+            "isHidden": true,
+            "sourceColumn": "sk_plan"
+          },
+          {
+            "name": "sk_tipo_mov",
+            "dataType": "int64",
+            "isHidden": true,
+            "sourceColumn": "sk_tipo_mov"
+          },
+          {
+            "name": "sk_canal",
+            "dataType": "int64",
+            "isHidden": true,
+            "sourceColumn": "sk_canal"
+          },
+          {
+            "name": "sk_promocion",
+            "dataType": "int64",
+            "isHidden": true,
+            "sourceColumn": "sk_promocion"
+          },
+          {
+            "name": "id_membresia",
+            "dataType": "int64",
+            "sourceColumn": "id_membresia"
+          },
+          {
+            "name": "cantidad_mov",
+            "dataType": "int64",
+            "sourceColumn": "cantidad_mov"
+          },
+          {
+            "name": "variacion_socios",
+            "dataType": "int64",
+            "sourceColumn": "variacion_socios"
+          },
+          {
+            "name": "dias_permanencia",
+            "dataType": "int64",
+            "sourceColumn": "dias_permanencia"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Partition",
+            "dataView": "full",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = #\"SQL/localhost;DM_SmartFit\",",
+                "    dbo_Fact_MovMembresia = Source{[Schema=\"dbo\",Item=\"Fact_MovMembresia\"]}[Data]",
+                "in",
+                "    dbo_Fact_MovMembresia"
+              ]
+            }
+          }
+        ],
+        "measures": [
+          {
+            "name": "Altas",
+            "expression": " CALCULATE(SUM(Fact_MovMembresia[cantidad_mov]), Dim_TipoMovimiento[codigo_mov] = \"ALTA\")",
+            "formatString": "0"
+          },
+          {
+            "name": "Bajas",
+            "expression": " CALCULATE(SUM(Fact_MovMembresia[cantidad_mov]), Dim_TipoMovimiento[categoria_mov] = \"Pérdida\")",
+            "formatString": "0"
+          },
+          {
+            "name": "Crecimiento Neto",
+            "expression": " SUM(Fact_MovMembresia[variacion_socios])",
+            "formatString": "0"
+          }
+        ]
+      },
+      {
+        "name": "Fact_Pagos",
+        "columns": [
+          {
+            "name": "sk_tiempo",
+            "dataType": "int64",
+            "isHidden": true,
+            "sourceColumn": "sk_tiempo"
+          },
+          {
+            "name": "sk_socio",
+            "dataType": "int64",
+            "isHidden": true,
+            "sourceColumn": "sk_socio"
+          },
+          {
+            "name": "sk_sede",
+            "dataType": "int64",
+            "isHidden": true,
+            "sourceColumn": "sk_sede"
+          },
+          {
+            "name": "sk_plan",
+            "dataType": "int64",
+            "isHidden": true,
+            "sourceColumn": "sk_plan"
+          },
+          {
+            "name": "sk_concepto",
+            "dataType": "int64",
+            "isHidden": true,
+            "sourceColumn": "sk_concepto"
+          },
+          {
+            "name": "sk_metodo",
+            "dataType": "int64",
+            "isHidden": true,
+            "sourceColumn": "sk_metodo"
+          },
+          {
+            "name": "sk_promocion",
+            "dataType": "int64",
+            "isHidden": true,
+            "sourceColumn": "sk_promocion"
+          },
+          {
+            "name": "id_pago",
+            "dataType": "int64",
+            "sourceColumn": "id_pago"
+          },
+          {
+            "name": "id_membresia",
+            "dataType": "int64",
+            "sourceColumn": "id_membresia"
+          },
+          {
+            "name": "nro_intento",
+            "dataType": "int64",
+            "sourceColumn": "nro_intento"
+          },
+          {
+            "name": "monto_intentado",
+            "dataType": "double",
+            "sourceColumn": "monto_intentado"
+          },
+          {
+            "name": "monto_cobrado",
+            "dataType": "double",
+            "sourceColumn": "monto_cobrado"
+          },
+          {
+            "name": "es_rechazado",
+            "dataType": "boolean",
+            "sourceColumn": "es_rechazado"
+          },
+          {
+            "name": "cantidad_pagos",
+            "dataType": "int64",
+            "sourceColumn": "cantidad_pagos"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Partition",
+            "dataView": "full",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = #\"SQL/localhost;DM_SmartFit\",",
+                "    dbo_Fact_Pagos = Source{[Schema=\"dbo\",Item=\"Fact_Pagos\"]}[Data]",
+                "in",
+                "    dbo_Fact_Pagos"
+              ]
+            }
+          }
+        ],
+        "measures": [
+          {
+            "name": "Ingresos",
+            "expression": " SUM(Fact_Pagos[monto_cobrado])",
+            "formatString": "\"S/\" #,0.00;-\"S/\" #,0.00;\"S/\" #,0.00",
+            "annotations": [
+              {
+                "name": "Format",
+                "value": "<Format Format=\"Currency\" Accuracy=\"2\"><Currency LCID=\"10250\" DisplayName=\"S/ Español (Perú)\" Symbol=\"S/\" PositivePattern=\"2\" NegativePattern=\"9\" /></Format>"
+              }
+            ]
+          },
+          {
+            "name": "Ingresos Año Anterior",
+            "expression": " CALCULATE([Ingresos], SAMEPERIODLASTYEAR(Dim_Tiempo[fecha]))",
+            "formatString": "\"S/\" #,0.00;-\"S/\" #,0.00;\"S/\" #,0.00",
+            "annotations": [
+              {
+                "name": "Format",
+                "value": "<Format Format=\"Currency\" Accuracy=\"2\"><Currency LCID=\"10250\" DisplayName=\"S/ Español (Perú)\" Symbol=\"S/\" PositivePattern=\"2\" NegativePattern=\"9\" /></Format>"
+              }
+            ]
+          },
+          {
+            "name": "Crecimiento YoY %",
+            "expression": " DIVIDE([Ingresos] - [Ingresos Año Anterior], [Ingresos Año Anterior])",
+            "formatString": "0.00 %;-0.00 %;0.00 %"
+          },
+          {
+            "name": "Ingresos YTD",
+            "expression": " TOTALYTD([Ingresos], Dim_Tiempo[fecha])",
+            "formatString": "\"S/\" #,0.00;-\"S/\" #,0.00;\"S/\" #,0.00",
+            "annotations": [
+              {
+                "name": "Format",
+                "value": "<Format Format=\"Currency\" Accuracy=\"2\"><Currency LCID=\"10250\" DisplayName=\"S/ Español (Perú)\" Symbol=\"S/\" PositivePattern=\"2\" NegativePattern=\"9\" /></Format>"
+              }
+            ]
+          },
+          {
+            "name": "Cobros Rechazados",
+            "expression": " CALCULATE(COUNTROWS(Fact_Pagos), Fact_Pagos[es_rechazado] = TRUE())",
+            "formatString": "0"
+          },
+          {
+            "name": "% Rechazo",
+            "expression": " DIVIDE([Cobros Rechazados], COUNTROWS(Fact_Pagos))",
+            "formatString": "0.00 %;-0.00 %;0.00 %"
+          }
+        ]
+      },
+      {
+        "name": "Fact_SnapshotSocios",
+        "columns": [
+          {
+            "name": "sk_tiempo",
+            "dataType": "int64",
+            "isHidden": true,
+            "sourceColumn": "sk_tiempo"
+          },
+          {
+            "name": "sk_sede",
+            "dataType": "int64",
+            "isHidden": true,
+            "sourceColumn": "sk_sede"
+          },
+          {
+            "name": "sk_plan",
+            "dataType": "int64",
+            "isHidden": true,
+            "sourceColumn": "sk_plan"
+          },
+          {
+            "name": "socios_activos",
+            "dataType": "int64",
+            "isHidden": true,
+            "sourceColumn": "socios_activos"
+          },
+          {
+            "type": "calculated",
+            "name": "anio_corte",
+            "dataType": "int64",
+            "description": "Año de los cortes existentes en Fact_SnapshotSocios.",
+            "expression": "RELATED('Dim_Tiempo'[anio])",
+            "formatString": "0"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Partition",
+            "dataView": "full",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = #\"SQL/localhost;DM_SmartFit\",",
+                "    dbo_Fact_SnapshotSocios = Source{[Schema=\"dbo\",Item=\"Fact_SnapshotSocios\"]}[Data]",
+                "in",
+                "    dbo_Fact_SnapshotSocios"
+              ]
+            }
+          }
+        ],
+        "measures": [
+          {
+            "name": "Socios Activos",
+            "expression": " CALCULATE(SUM(Fact_SnapshotSocios[socios_activos]), LASTNONBLANK(Dim_Tiempo[fecha], CALCULATE(SUM(Fact_SnapshotSocios[socios_activos]))))",
+            "formatString": "0"
+          },
+          {
+            "name": "Socios Activos Inicio",
+            "expression": " CALCULATE(SUM(Fact_SnapshotSocios[socios_activos]), FIRSTNONBLANK(Dim_Tiempo[fecha], CALCULATE(SUM(Fact_SnapshotSocios[socios_activos]))))",
+            "formatString": "0"
+          },
+          {
+            "name": "Churn %",
+            "expression": " DIVIDE([Bajas], [Socios Activos Inicio])",
+            "formatString": "0.00 %;-0.00 %;0.00 %"
+          },
+          {
+            "name": "ARPU",
+            "expression": " DIVIDE([Ingresos], [Socios Activos])",
+            "formatString": "\"S/\" #,0.00;-\"S/\" #,0.00;\"S/\" #,0.00",
+            "annotations": [
+              {
+                "name": "Format",
+                "value": "<Format Format=\"Currency\" Accuracy=\"2\"><Currency LCID=\"10250\" DisplayName=\"S/ Español (Perú)\" Symbol=\"S/\" PositivePattern=\"2\" NegativePattern=\"9\" /></Format>"
+              }
+            ]
+          },
+          {
+            "name": "% Socios Black",
+            "expression": " DIVIDE(CALCULATE([Socios Activos], Dim_Plan[codigo_plan] = \"BLACK\"), [Socios Activos])",
+            "formatString": "0.00 %;-0.00 %;0.00 %"
+          },
+          {
+            "name": "Variación anual de socios",
+            "description": "Diferencia entre los cierres de años consecutivos cuando ambos cortes tienen datos.",
+            "expression": [
+              "VAR AnioActual = SELECTEDVALUE('Fact_SnapshotSocios'[anio_corte])",
+              "VAR CorteAnterior =",
+              "    CALCULATE(",
+              "        [Socios Activos],",
+              "        REMOVEFILTERS('Fact_SnapshotSocios'[anio_corte]),",
+              "        'Dim_Tiempo'[anio] = AnioActual - 1",
+              "    )",
+              "RETURN",
+              "    IF(",
+              "        NOT ISBLANK(AnioActual) && NOT ISBLANK(CorteAnterior),",
+              "        [Socios Activos] - CorteAnterior",
+              "    )"
+            ],
+            "formatString": "#,0"
+          }
+        ]
+      },
+      {
+        "name": "Dim_TipoMovimiento",
+        "columns": [
+          {
+            "name": "sk_tipo_mov",
+            "dataType": "int64",
+            "isHidden": true,
+            "sourceColumn": "sk_tipo_mov"
+          },
+          {
+            "name": "codigo_mov",
+            "dataType": "string",
+            "sourceColumn": "codigo_mov"
+          },
+          {
+            "name": "nombre_mov",
+            "dataType": "string",
+            "sourceColumn": "nombre_mov"
+          },
+          {
+            "name": "categoria_mov",
+            "dataType": "string",
+            "sourceColumn": "categoria_mov"
+          },
+          {
+            "name": "efecto_socios",
+            "dataType": "int64",
+            "sourceColumn": "efecto_socios"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Partition",
+            "dataView": "full",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = #\"SQL/localhost;DM_SmartFit\",",
+                "    dbo_Dim_TipoMovimiento = Source{[Schema=\"dbo\",Item=\"Dim_TipoMovimiento\"]}[Data]",
+                "in",
+                "    dbo_Dim_TipoMovimiento"
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "name": "87b17eb8-329d-4bfa-9e7e-1e17cf2c7b69",
+        "fromTable": "Fact_MovMembresia",
+        "fromColumn": "sk_plan",
+        "toTable": "Dim_Plan",
+        "toColumn": "sk_plan"
+      },
+      {
+        "name": "91ab30f2-cd07-4d9f-b42c-0bfa42db7644",
+        "fromTable": "Fact_Pagos",
+        "fromColumn": "sk_plan",
+        "toTable": "Dim_Plan",
+        "toColumn": "sk_plan"
+      },
+      {
+        "name": "1dccbdd3-da2f-4e50-8f5f-bfb3359e3ca6",
+        "fromTable": "Fact_SnapshotSocios",
+        "fromColumn": "sk_plan",
+        "toTable": "Dim_Plan",
+        "toColumn": "sk_plan"
+      },
+      {
+        "name": "3eb5a32d-8f4e-4917-b3b8-9defb35178f2",
+        "fromTable": "Fact_Pagos",
+        "fromColumn": "sk_promocion",
+        "toTable": "Dim_Promocion",
+        "toColumn": "sk_promocion"
+      },
+      {
+        "name": "ea87e1d8-07cf-401e-a20c-f9302d4d54c4",
+        "fromTable": "Fact_Asistencia",
+        "fromColumn": "sk_sede",
+        "toTable": "Dim_Sede",
+        "toColumn": "sk_sede"
+      },
+      {
+        "name": "6fe5d7f7-e2fd-4d05-9e18-22092951a778",
+        "fromTable": "Fact_MovMembresia",
+        "fromColumn": "sk_sede",
+        "toTable": "Dim_Sede",
+        "toColumn": "sk_sede"
+      },
+      {
+        "name": "4858c193-1dd4-4afe-b5db-519aed44e16b",
+        "fromTable": "Fact_Pagos",
+        "fromColumn": "sk_sede",
+        "toTable": "Dim_Sede",
+        "toColumn": "sk_sede"
+      },
+      {
+        "name": "8df80fe0-4b70-4bf4-9c2c-4ec5b5f34b94",
+        "fromTable": "Fact_Asistencia",
+        "fromColumn": "sk_socio",
+        "toTable": "Dim_Socio",
+        "toColumn": "sk_socio"
+      },
+      {
+        "name": "f12205a8-a135-42d3-9011-245cda442681",
+        "fromTable": "Fact_MovMembresia",
+        "fromColumn": "sk_socio",
+        "toTable": "Dim_Socio",
+        "toColumn": "sk_socio"
+      },
+      {
+        "name": "71800b52-5071-486f-9939-4f9eb4ad662c",
+        "fromTable": "Fact_Asistencia",
+        "fromColumn": "sk_tiempo",
+        "toTable": "Dim_Tiempo",
+        "toColumn": "sk_tiempo"
+      },
+      {
+        "name": "4a1d8642-d609-4401-8d47-b2f97e6befcd",
+        "fromTable": "Fact_MovMembresia",
+        "fromColumn": "sk_tiempo",
+        "toTable": "Dim_Tiempo",
+        "toColumn": "sk_tiempo"
+      },
+      {
+        "name": "79aa7dcc-d124-4562-9d4c-adb06c0fc924",
+        "fromTable": "Fact_Pagos",
+        "fromColumn": "sk_tiempo",
+        "toTable": "Dim_Tiempo",
+        "toColumn": "sk_tiempo"
+      },
+      {
+        "name": "e43539e6-3307-4925-8580-2d7dec02fbea",
+        "fromTable": "Fact_SnapshotSocios",
+        "fromColumn": "sk_tiempo",
+        "toTable": "Dim_Tiempo",
+        "toColumn": "sk_tiempo"
+      },
+      {
+        "name": "69a4d356-a547-4c39-ad22-337ae37fbdf0",
+        "fromTable": "Fact_MovMembresia",
+        "fromColumn": "sk_canal",
+        "toTable": "Dim_Canal",
+        "toColumn": "sk_canal"
+      },
+      {
+        "name": "2c43c067-ab6b-4c20-a03c-eb1073a92cd4",
+        "fromTable": "Fact_Pagos",
+        "fromColumn": "sk_concepto",
+        "toTable": "Dim_ConceptoPago",
+        "toColumn": "sk_concepto"
+      },
+      {
+        "name": "f4756da3-3228-4f78-bb95-d85e6044d311",
+        "fromTable": "Fact_Asistencia",
+        "fromColumn": "sk_hora",
+        "toTable": "Dim_Hora",
+        "toColumn": "sk_hora"
+      },
+      {
+        "name": "e170a2dc-7f1e-4946-9d25-30921ad5e9f7",
+        "fromTable": "Fact_Pagos",
+        "fromColumn": "sk_metodo",
+        "toTable": "Dim_MetodoPago",
+        "toColumn": "sk_metodo"
+      },
+      {
+        "name": "0da02c08-1e4b-4f19-88b2-2ed132cc1289",
+        "fromTable": "Fact_Asistencia",
+        "fromColumn": "sk_plan",
+        "toTable": "Dim_Plan",
+        "toColumn": "sk_plan"
+      },
+      {
+        "name": "aee3b4db-cf44-4960-a2c0-43b26279e49b",
+        "fromTable": "Fact_MovMembresia",
+        "fromColumn": "sk_promocion",
+        "toTable": "Dim_Promocion",
+        "toColumn": "sk_promocion"
+      },
+      {
+        "name": "a2c596eb-28b1-4447-a05d-224b07551c96",
+        "fromTable": "Fact_SnapshotSocios",
+        "fromColumn": "sk_sede",
+        "toTable": "Dim_Sede",
+        "toColumn": "sk_sede"
+      },
+      {
+        "name": "026b19c2-1448-4639-9017-bfc0c6ccabae",
+        "fromTable": "Fact_Pagos",
+        "fromColumn": "sk_socio",
+        "toTable": "Dim_Socio",
+        "toColumn": "sk_socio"
+      },
+      {
+        "name": "b92cd876-95c4-44f3-950c-e22a2c8e6054",
+        "fromTable": "Fact_MovMembresia",
+        "fromColumn": "sk_tipo_mov",
+        "toTable": "Dim_TipoMovimiento",
+        "toColumn": "sk_tipo_mov"
+      }
+    ],
+    "annotations": [
+      {
+        "name": "ClientCompatibilityLevel",
+        "value": "700"
+      }
+    ]
+  },
+  "id": "SemanticModel"
+}

@@ -1,0 +1,132 @@
+table Dim_Sede
+	lineageTag: 73692737-8fa6-4fc3-99a9-3c060d8412f5
+
+	column sk_sede
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: d2934bc5-7266-4ed1-ae17-34a669c73b63
+		summarizeBy: none
+		sourceColumn: sk_sede
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column id_sede
+		dataType: int64
+		formatString: 0
+		lineageTag: 765a3ee3-ca78-4699-a53a-eab434494571
+		summarizeBy: sum
+		sourceColumn: id_sede
+
+		annotation SummarizationSetBy = Automatic
+
+	column nombre_sede
+		dataType: string
+		lineageTag: 36e95354-6067-4449-ab27-eec58b13b483
+		summarizeBy: none
+		sourceColumn: nombre_sede
+
+		annotation SummarizationSetBy = Automatic
+
+	column distrito
+		dataType: string
+		lineageTag: 113142e7-6174-42a0-af17-64821f5108f9
+		summarizeBy: none
+		sourceColumn: distrito
+
+		annotation SummarizationSetBy = Automatic
+
+	column ciudad
+		dataType: string
+		lineageTag: 9f335bd1-c8ee-425b-9154-bff896bc6790
+		summarizeBy: none
+		sourceColumn: ciudad
+
+		annotation SummarizationSetBy = Automatic
+
+	column zona
+		dataType: string
+		lineageTag: ec8e22f0-884a-4a8a-b817-702444e27f22
+		summarizeBy: none
+		sourceColumn: zona
+
+		annotation SummarizationSetBy = Automatic
+
+	column pais
+		dataType: string
+		lineageTag: 684f0b77-4716-4edb-874b-17c3bb7f7da7
+		summarizeBy: none
+		sourceColumn: pais
+
+		annotation SummarizationSetBy = Automatic
+
+	column aforo
+		dataType: int64
+		formatString: 0
+		lineageTag: ad6f9aee-bb9e-4eb9-814d-5ef92e76685b
+		summarizeBy: sum
+		sourceColumn: aforo
+
+		annotation SummarizationSetBy = Automatic
+
+	column fecha_apertura
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: b1adae02-07f5-4cbc-bb1a-3d2cea4f50db
+		summarizeBy: none
+		sourceColumn: fecha_apertura
+
+		variation Variación
+			isDefault
+			relationship: 36d9bfaa-760c-4828-883d-1632e13153d6
+			defaultHierarchy: LocalDateTable_c4ba386a-f3b4-4b94-82aa-c4c64c86d70b.'Jerarquía de fechas'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column anio_apertura
+		dataType: int64
+		formatString: 0
+		lineageTag: 92dff4c1-117b-472a-ad6e-4518187f80ad
+		summarizeBy: sum
+		sourceColumn: anio_apertura
+
+		annotation SummarizationSetBy = Automatic
+
+	column tipo_sede
+		dataType: string
+		lineageTag: bc578a8a-4396-4a1f-b167-7bbb985f8c58
+		summarizeBy: none
+		sourceColumn: tipo_sede
+
+		annotation SummarizationSetBy = Automatic
+
+	hierarchy Geografia
+		lineageTag: 85b931a4-3e7f-42db-9566-72849fd5893c
+
+		level zona
+			lineageTag: 34bddc28-5a26-4a02-b13f-7a9ac7d8a721
+			column: zona
+
+		level distrito
+			lineageTag: 278b92a8-7039-4f25-b936-2a551aa3cbf8
+			column: distrito
+
+		level nombre_sede
+			lineageTag: ae5f020c-ba2a-4cfa-a421-2a673840df39
+			column: nombre_sede
+
+	partition Dim_Sede = m
+		mode: import
+		source =
+				let
+				    Origen = Sql.Database("localhost", "DM_SmartFit"),
+				    dbo_Dim_Sede = Origen{[Schema="dbo",Item="Dim_Sede"]}[Data]
+				in
+				    dbo_Dim_Sede
+
+	annotation PBI_ResultType = Table
+

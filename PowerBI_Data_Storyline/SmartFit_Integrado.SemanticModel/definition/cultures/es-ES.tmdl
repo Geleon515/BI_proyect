@@ -1,0 +1,410 @@
+cultureInfo es-ES
+
+	linguisticMetadata =
+			{
+			  "Version": "2.0.0",
+			  "Language": "en-US",
+			  "Entities": {
+			    "dim_tiempo.anio": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Dim_Tiempo",
+			          "ConceptualProperty": "anio"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Año": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "dim_tiempo.nombre_dia": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Dim_Tiempo",
+			          "ConceptualProperty": "nombre_dia"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Día": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "dim_tiempo.anio_mes": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Dim_Tiempo",
+			          "ConceptualProperty": "anio_mes"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Mes": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "dim_sede.zona": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Dim_Sede",
+			          "ConceptualProperty": "zona"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Zona": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "dim_sede.nombre_sede": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Dim_Sede",
+			          "ConceptualProperty": "nombre_sede"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Sede": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "dim_sede.tipo_sede": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Dim_Sede",
+			          "ConceptualProperty": "tipo_sede"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Tipo de sede": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "dim_plan.nombre_plan": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Dim_Plan",
+			          "ConceptualProperty": "nombre_plan"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Plan": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "fact_asistencia.socios_que_asistieron": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Fact_Asistencia",
+			          "ConceptualProperty": "Socios que Asistieron"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Socios que asistieron": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "fact_asistencia.visitas_por_socio": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Fact_Asistencia",
+			          "ConceptualProperty": "Visitas por Socio"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Visitas por socio": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "fact_asistencia.permanencia_promedio": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Fact_Asistencia",
+			          "ConceptualProperty": "Permanencia Promedio"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Permanencia promedio": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "fact_asistencia.visitas": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Fact_Asistencia",
+			          "ConceptualProperty": "Visitas"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Visitas": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "fact_asistencia.visitas_promedio_por_día": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Fact_Asistencia",
+			          "ConceptualProperty": "Visitas Promedio por Día"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Visitas promedio por día": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "fact_asistencia.visitas_otra_sede": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Fact_Asistencia",
+			          "ConceptualProperty": "% Visitas Otra Sede"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "% visitas en otra sede": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "fact_movmembresia.tasa_de_bajas_por_socio": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Fact_MovMembresia",
+			          "ConceptualProperty": "Tasa de Bajas por Socio"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Tasa de bajas por socio": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "dim_socio.rango_edad": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Dim_Socio",
+			          "ConceptualProperty": "rango_edad"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Rango de edad": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "dim_socio.sexo": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Dim_Socio",
+			          "ConceptualProperty": "sexo"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Sexo": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "dim_socio.distrito_residencia": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Dim_Socio",
+			          "ConceptualProperty": "distrito_residencia"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Distrito de residencia": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "dim_socio.vive_cerca_sede": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Dim_Socio",
+			          "ConceptualProperty": "vive_cerca_sede"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Vive cerca de su sede": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "dim_hora.hora_texto": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Dim_Hora",
+			          "ConceptualProperty": "hora_texto"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Hora": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    }
+			  }
+			}
+		contentType: json
+

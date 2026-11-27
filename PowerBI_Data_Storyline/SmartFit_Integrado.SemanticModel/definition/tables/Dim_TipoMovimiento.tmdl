@@ -1,0 +1,59 @@
+table Dim_TipoMovimiento
+	lineageTag: d8222e25-66f0-4d66-8b05-2cbd7ac98c66
+
+	column sk_tipo_mov
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: dc6a685c-ae96-4f9f-9e5b-6726b4ad145a
+		summarizeBy: none
+		sourceColumn: sk_tipo_mov
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column codigo_mov
+		dataType: string
+		lineageTag: 3ee9f442-baee-492a-9920-58a267809e7f
+		summarizeBy: none
+		sourceColumn: codigo_mov
+
+		annotation SummarizationSetBy = Automatic
+
+	column nombre_mov
+		dataType: string
+		lineageTag: 6aa561ce-235b-4041-9950-fc5283650a34
+		summarizeBy: none
+		sourceColumn: nombre_mov
+
+		annotation SummarizationSetBy = Automatic
+
+	column categoria_mov
+		dataType: string
+		lineageTag: 1eea60f0-4340-462b-951d-113b2f573597
+		summarizeBy: none
+		sourceColumn: categoria_mov
+
+		annotation SummarizationSetBy = Automatic
+
+	column efecto_socios
+		dataType: int64
+		formatString: 0
+		lineageTag: 3acc7aa4-b26b-4742-9d51-7688ed0b1ceb
+		summarizeBy: none
+		sourceColumn: efecto_socios
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Dim_TipoMovimiento = m
+		mode: import
+		source =
+				let
+				    Origen = Sql.Database("localhost", "DM_SmartFit"),
+				    dbo_Dim_TipoMovimiento = Origen{[Schema="dbo",Item="Dim_TipoMovimiento"]}[Data]
+				in
+				    dbo_Dim_TipoMovimiento
+
+	annotation PBI_ResultType = Table
+
